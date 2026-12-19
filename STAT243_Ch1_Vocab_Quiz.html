@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAT 243 Chapter 1 Vocabulary Quiz</title>
+<style>
+  :root {
+    --ink: #1b1f24;
+    --muted: #5b6470;
+    --faint: #6b737d;
+    --line: #d6dbe1;
+    --paper: #ffffff;
+    --soft: #f4f6f8;
+    --accent: #1f4e8c;
+    --accent-soft: #e8f0fb;
+    --got: #1f7a45;
+    --got-soft: #e6f5ec;
+    --learning: #a35a00;
+    --learning-soft: #fdf1e0;
+    --wrong: #b3261e;
+    --wrong-soft: #fbeaea;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.2; margin: 0; }
+  h2 { font-size: 22px; margin: 0 0 8px; }
+  .sub { margin: 4px 0 0; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .between { justify-content: space-between; }
+  .label { color: var(--muted); }
+  button, input { font: inherit; color: var(--ink); }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { color: var(--muted); padding: 0; margin-bottom: 8px; font-weight: 600; }
+  .setup-group { display: flex; flex-direction: column; gap: 4px; }
+
+  /* Multi-select section tabs */
+  .sec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sec-tab {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid #7a838d;
+    background: var(--paper);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 60px;
+  }
+  .sec-tab:hover { background: var(--soft); }
+  .sec-tab .sec-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid #7a838d;
+    background: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+  }
+  .sec-tab[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .sec-tab[aria-pressed="true"] .sec-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .sec-tab .sec-body { display: flex; flex-direction: column; gap: 2px; }
+  .sec-tab .sec-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .sec-tab .sec-meta { font-size: 15px; color: var(--muted); line-height: 1.3; }
+  .sec-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .pool-status { font-size: 16px; color: var(--muted); margin: 0; }
+  .pool-status strong { color: var(--ink); }
+
+  .chip {
+    font-size: 18px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid #7a838d;
+    background: var(--paper);
+    min-height: 44px;
+  }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mode {
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid #7a838d;
+    background: var(--paper);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .mode .mode-name { font-size: 19px; font-weight: 700; }
+  .mode .mode-desc { font-size: 15px; color: var(--muted); line-height: 1.35; }
+  .mode[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .mode[aria-checked="true"] .mode-name::before { content: "\2713\00a0"; color: var(--accent); }
+
+  .big {
+    flex: 1 1 140px;
+    font-size: 20px; font-weight: 600;
+    padding: 14px 20px; min-height: 56px;
+    border-radius: 12px;
+    border: 1px solid #7a838d;
+    background: var(--paper);
+  }
+  .big.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .statusbar { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 17px; }
+  .statusbar strong { color: var(--ink); }
+  .bar { height: 10px; border-radius: 999px; background: #e6e9ed; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+
+  .qcard {
+    padding: 26px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .qtop { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .side { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .qsec { font-size: 14px; color: var(--muted); font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+  .prompt-def { font-size: clamp(20px, 3.8vw, 24px); line-height: 1.45; margin: 0; }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    display: flex; align-items: flex-start; gap: 12px;
+    text-align: left;
+    padding: 14px 16px; min-height: 54px;
+    border-radius: 12px;
+    border: 2px solid #7a838d;
+    background: var(--paper);
+    font-size: 19px; line-height: 1.35;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .choice .num {
+    flex: 0 0 auto;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--soft); border: 1px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; color: var(--muted);
+  }
+  .choice.right { border-color: var(--got); background: var(--got-soft); }
+  .choice.right .num { background: var(--got); border-color: var(--got); color: #fff; }
+  .choice.wrong { border-color: var(--wrong); background: var(--wrong-soft); }
+  .choice.wrong .num { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+  .choice:disabled { opacity: 1; }
+  .choice.dim:disabled { opacity: 0.55; }
+
+  .sa-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sa-input {
+    flex: 1 1 240px;
+    font-size: 20px; padding: 12px 14px; min-height: 52px;
+    border-radius: 12px; border: 2px solid #7a838d; background: var(--paper);
+  }
+  .sa-input:focus { border-color: var(--accent); }
+  .sa-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .hintbox { font-size: 17px; color: var(--muted); margin: 0; }
+  .hintbox .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 18px; letter-spacing: 0.08em; color: var(--ink); font-weight: 600; }
+
+  .feedback {
+    padding: 16px 18px;
+    border-radius: 12px;
+    border-left: 5px solid var(--line);
+    background: var(--paper);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .feedback.ok { border-left-color: var(--got); background: var(--got-soft); }
+  .feedback.bad { border-left-color: var(--wrong); background: var(--wrong-soft); }
+  .feedback.ok .fb-status { color: var(--got); }
+  .feedback.bad .fb-status { color: var(--wrong); }
+  .fb-status { font-size: 20px; font-weight: 700; margin: 0; }
+  .fb-note { font-size: 16px; color: var(--muted); margin: 0; }
+  .fb-term { font-size: 20px; font-weight: 700; margin: 2px 0 0; }
+  .fb-def { font-size: 17px; margin: 0; line-height: 1.45; }
+  .fblabel { font-weight: 700; color: var(--ink); }
+  .example { padding-top: 8px; border-top: 1px solid rgba(27,31,36,0.14); font-size: 17px; margin: 0; }
+  .ex-label { font-weight: 700; color: var(--muted); }
+  .badge { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .badge.scenario { background: var(--learning-soft); color: var(--learning); }
+  .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); }
+  .stat .k { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat .v { font-size: 26px; font-weight: 700; margin-top: 2px; }
+  .score-big { font-size: clamp(28px, 6vw, 40px); font-weight: 700; margin: 0; }
+
+  .review { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .review li {
+    padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--line); border-left: 5px solid var(--line);
+    background: var(--paper); display: flex; flex-direction: column; gap: 4px;
+  }
+  .review li.ok { border-left-color: var(--got); }
+  .review li.bad { border-left-color: var(--wrong); }
+  .review .rtag { font-size: 15px; font-weight: 700; }
+  .review li.ok .rtag { color: var(--got); }
+  .review li.bad .rtag { color: var(--wrong); }
+  .review .rprompt { font-size: 17px; color: var(--muted); }
+
+  .keys { font-size: 15px; color: var(--muted); margin: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 640px) {
+    .mode-grid, .style-grid, .sec-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+    .qcard { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>STAT 243: Chapter 1 Vocabulary Quiz</h1>
+    <p class="sub">Practice recalling Chapter 1 vocabulary from Sections 1.1, 1.2, 1.3, and 1.4. Pick one section or any mix of sections, answer each question, then check the definition and example.</p>
+  </header>
+
+  <!-- ======================= START SCREEN ======================= -->
+  <section id="startScreen" aria-labelledby="startHeading">
+    <h2 id="startHeading" class="sr-only">Quiz setup</h2>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <fieldset class="setup-group">
+        <legend>Sections to practice (select one or more)</legend>
+        <div class="sec-grid" id="sectionTabs" aria-label="Chapter 1 sections"></div>
+        <div class="sec-actions">
+          <p class="pool-status" id="poolStatus" role="status" aria-live="polite"></p>
+          <button type="button" class="chip" id="selectAllSecBtn" aria-pressed="true">All Chapter 1</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend>Answer format</legend>
+        <div class="mode-grid" role="radiogroup" aria-label="Answer format">
+          <button type="button" class="mode" role="radio" data-mode="mc" aria-checked="true">
+            <span class="mode-name">Multiple Choice</span>
+            <span class="mode-desc">Pick the right answer from four choices.</span>
+          </button>
+          <button type="button" class="mode" role="radio" data-mode="sa" aria-checked="false">
+            <span class="mode-name">Short Answer</span>
+            <span class="mode-desc">Read the question and type the term.</span>
+          </button>
+          <button type="button" class="mode" role="radio" data-mode="mixed" aria-checked="false">
+            <span class="mode-name">Mixed</span>
+            <span class="mode-desc">Multiple choice first, then short answer.</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend>Question style</legend>
+        <div class="style-grid" role="radiogroup" aria-label="Question style" id="styleChips">
+          <button type="button" class="mode" role="radio" data-style="mix" aria-checked="true">
+            <span class="mode-name">Mix of both</span>
+            <span class="mode-desc">Half definitions, half scenarios.</span>
+          </button>
+          <button type="button" class="mode" role="radio" data-style="definition" aria-checked="false">
+            <span class="mode-name">Definitions only</span>
+            <span class="mode-desc">Clean definition questions.</span>
+          </button>
+          <button type="button" class="mode" role="radio" data-style="scenario" aria-checked="false">
+            <span class="mode-name">Scenarios only</span>
+            <span class="mode-desc">Quick real-world situations.</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend>Number of questions</legend>
+        <div class="row" role="radiogroup" aria-label="Number of questions" id="lengthChips">
+          <button type="button" class="chip" role="radio" data-length="5" aria-checked="false">5</button>
+          <button type="button" class="chip" role="radio" data-length="10" aria-checked="true">10</button>
+          <button type="button" class="chip" role="radio" data-length="20" aria-checked="false">20</button>
+          <button type="button" class="chip" role="radio" data-length="all" aria-checked="false" id="lengthAllBtn">All</button>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <button type="button" class="big primary" id="startBtn">Start quiz</button>
+      </div>
+      <p class="keys">Keys: 1&#8211;4 pick a multiple-choice answer, Enter submits a short answer or moves to the next question.</p>
+    </div>
+  </section>
+
+  <!-- ======================= QUIZ SCREEN ======================= -->
+  <section id="quizScreen" hidden aria-label="Quiz">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="row between statusbar">
+        <span id="qCounter">Question 1 of 10</span>
+        <span>Score: <strong id="scoreText">0</strong></span>
+        <span>Streak: <strong id="streakText">0</strong></span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div id="progressFill"></div>
+      </div>
+
+      <article class="qcard" aria-live="off">
+        <div class="qtop">
+          <span class="badge" id="promptLabel">Definition</span>
+          <span class="qsec" id="qSection">Section 1.1</span>
+        </div>
+        <p class="prompt-def" id="promptText"></p>
+
+        <div class="choices" id="mcArea" role="group" aria-label="Answer choices"></div>
+
+        <div id="saArea" hidden style="display:flex;flex-direction:column;gap:10px">
+          <div class="sa-row">
+            <label for="answerInput" class="sr-only">Type the vocabulary term</label>
+            <input id="answerInput" class="sa-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the term...">
+            <button type="button" class="big primary" id="submitBtn" style="flex:0 0 auto">Check</button>
+          </div>
+          <div class="sa-tools">
+            <button type="button" class="chip" id="hintBtn">Hint</button>
+            <button type="button" class="chip" id="showBtn">I don&#8217;t know</button>
+          </div>
+          <div class="hintbox" id="hintBox" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="feedback" id="feedback" hidden role="status" aria-live="polite">
+          <p class="fb-status" id="fbStatus"></p>
+          <p class="fb-note" id="fbNote" hidden></p>
+          <p class="fb-term" id="fbTerm"></p>
+          <p class="fb-def" id="fbDef"></p>
+          <p class="example" id="fbExample" hidden></p>
+        </div>
+      </article>
+
+      <div class="row between">
+        <button type="button" class="chip" id="quitBtn">End quiz</button>
+        <button type="button" class="big primary" id="nextBtn" hidden style="flex:0 1 220px">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SUMMARY SCREEN ======================= -->
+  <section id="summaryScreen" hidden aria-labelledby="summaryHeading">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <h2 id="summaryHeading">Quiz complete</h2>
+        <div class="score-big" id="sumScore"></div>
+        <p class="sub" id="sumMeta"></p>
+      </div>
+      <div class="summary-grid">
+        <div class="stat"><div class="k">Best streak</div><div class="v" id="sumStreak"></div></div>
+        <div class="stat"><div class="k">Time</div><div class="v" id="sumTime"></div></div>
+        <div class="stat"><div class="k">Missed</div><div class="v" id="sumMissed"></div></div>
+      </div>
+      <div class="row">
+        <button type="button" class="big primary" id="retryMissedBtn">Retry missed</button>
+        <button type="button" class="big" id="newQuizBtn">New quiz</button>
+        <button type="button" class="big" id="copyBtn">Copy results</button>
+      </div>
+      <p class="keys" id="copyStatus" role="status" aria-live="polite"></p>
+      <div>
+        <h2>Review</h2>
+        <ol class="review" id="reviewList"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ======================================================================
+  // SECTION METADATA (shown on the multi-select Chapter 1 section tabs)
+  // ======================================================================
+  var SECTION_INFO = {
+    "1.1": { title: "1.1 Key Terms", desc: "Populations, samples, variables, and statistics" },
+    "1.2": { title: "1.2 Data & Sampling", desc: "Data types, graphs, sampling, and bias" },
+    "1.3": { title: "1.3 Levels & Tables", desc: "NOIR scales, frequency tables, and rounding" },
+    "1.4": { title: "1.4 Experiments & Ethics", desc: "Study design, blinding, confounding, and IRB" }
+  };
+
+  // ======================================================================
+  // TERMS: Chapter 1 (Sections 1.1, 1.2, 1.3, 1.4)
+  // ======================================================================
+  var TERMS = [
+  {
+    "section": "1.1",
+    "term": "Statistics",
+    "definition": "The science of statistics deals with the collection, analysis, interpretation, and presentation of data.",
+    "example": "Finding the average number of hours of sleep per night for our class is an example of using statistics.",
+    "aliases": [
+      "science of statistics"
+    ],
+    "definition_prompt": "What is the science that deals with the collection, analysis, interpretation, and presentation of data?",
+    "scenario_prompt": "A town collects data about library visits, analyzes it, interprets the results, and presents them in a report. What field of study is the town using?",
+    "safe_hint": "Think of the whole field of study, not a single result."
+  },
+  {
+    "section": "1.1",
+    "term": "Data",
+    "definition": "The actual values of the variable. They may be numbers or they may be words.",
+    "example": "In our Day 1 Survey, the hours of sleep each student reports are data.",
+    "aliases": [],
+    "definition_prompt": "What are the actual values of a variable? They may be numbers or they may be words.",
+    "scenario_prompt": "A survey asks 50 library visitors how many books they borrowed last month, and the recorded answers are 2, 0, 5, 1, and so on. What do we call all of these recorded values together?",
+    "safe_hint": "Think of the whole set of recorded values, not just one of them."
+  },
+  {
+    "section": "1.1",
+    "term": "Dot plot",
+    "definition": "A simple graph that consists of a number line and dots (or points) positioned above the number line. Stack dots when a value repeats.",
+    "example": "A dot plot of our class's hours of sleep puts one dot above each number of hours, with dots stacked where a value repeats.",
+    "aliases": [
+      "dotplot",
+      "dot plots",
+      "dotplots"
+    ],
+    "definition_prompt": "What simple graph consists of a number line with points placed above the number line, stacked when a value repeats?",
+    "scenario_prompt": "A teacher puts quiz scores on a number line and places one point above the line for each score, stacking the points where a score repeats. What is this simple graph called?",
+    "safe_hint": "Think of a number line with one point for each value in the data."
+  },
+  {
+    "section": "1.1",
+    "term": "Descriptive statistics",
+    "definition": "Organizing and summarizing data. Two ways to summarize data are by graphing and by using numbers (for example, finding an average).",
+    "example": "A bar graph showing the majors of the 30 students in this class is descriptive statistics.",
+    "aliases": [
+      "descriptive statistic",
+      "descriptive stats"
+    ],
+    "definition_prompt": "What is organizing and summarizing data, by graphing or by using numbers such as an average?",
+    "scenario_prompt": "A teacher makes a bar graph showing the majors of the 30 students in her class to summarize who is in the class. What type of analysis is this?",
+    "safe_hint": "This analysis only organizes and summarizes the data from the group that was studied."
+  },
+  {
+    "section": "1.1",
+    "term": "Inferential statistics",
+    "definition": "Formal methods for drawing conclusions about a larger group from \"good\" data. Statistical inference uses probability to determine how confident we can be that our conclusions are correct.",
+    "example": "Using the data from our class to make a claim about the amount of sleep all students at the college get per night is inferential statistics.",
+    "aliases": [
+      "inferential statistic",
+      "inferential stats",
+      "statistical inference"
+    ],
+    "definition_prompt": "What are the formal methods for drawing conclusions about a larger group from good data?",
+    "scenario_prompt": "A researcher surveys 100 randomly chosen students at a college and uses the results to make a claim about all students at that college. What is this type of analysis called?",
+    "safe_hint": "This analysis uses data from a sample to draw conclusions about a larger group."
+  },
+  {
+    "section": "1.1",
+    "term": "Population",
+    "definition": "A collection of persons, things, or objects under study.",
+    "example": "If a college wants to know the average commute time of all students enrolled this term, the population is all students enrolled at the college this term.",
+    "aliases": [
+      "populations",
+      "statistical population"
+    ],
+    "definition_prompt": "What is the collection of persons, things, or objects under study?",
+    "scenario_prompt": "A college wants to know the average commute time of all students enrolled this term. What vocabulary term names all students enrolled this term?",
+    "safe_hint": "Think of the entire group that the study is about."
+  },
+  {
+    "section": "1.1",
+    "term": "Sample",
+    "definition": "A portion (or subset) of the larger population. We study the sample to gain information about the population.",
+    "example": "In that commute-time study, the sample is the 80 students randomly selected.",
+    "aliases": [
+      "samples"
+    ],
+    "definition_prompt": "What is a portion, or subset, of the larger population that we study to gain information about the population?",
+    "scenario_prompt": "A college wants to know the commute times of all its students, so a researcher randomly selects 80 students. What do we call those 80 students?",
+    "safe_hint": "Think of the subset of the population itself, not the process of choosing it."
+  },
+  {
+    "section": "1.1",
+    "term": "Sampling",
+    "definition": "To select a portion (or subset) of the larger population and study that portion (the sample) to gain information about the population.",
+    "example": "Randomly selecting 80 of the college's students to record their commute times is sampling.",
+    "aliases": [],
+    "definition_prompt": "What is the process of selecting a portion, or subset, of the larger population and studying that portion to gain information about the population?",
+    "scenario_prompt": "A researcher randomly selects 80 of a college's students and records their commute times. What do we call the process of choosing those 80 students?",
+    "safe_hint": "Think of the process of choosing a subset of the population, not the subset itself."
+  },
+  {
+    "section": "1.1",
+    "term": "Statistic",
+    "definition": "A number that represents a property of the sample. (Statistics, the field, is singular in meaning; a statistic, one number from a sample, is different.)",
+    "example": "The average commute time of the 80 students selected is a statistic.",
+    "aliases": [
+      "sample statistic"
+    ],
+    "definition_prompt": "What is a number that represents a property of the sample?",
+    "scenario_prompt": "A researcher surveys 80 randomly selected students and finds that their average commute time is 18 minutes. What do we call the 18 minutes?",
+    "safe_hint": "Think of one summary number calculated from the sample."
+  },
+  {
+    "section": "1.1",
+    "term": "Parameter",
+    "definition": "A numerical characteristic of the whole population that can be estimated by a statistic.",
+    "example": "The average commute time of all students enrolled at the college this term is a parameter.",
+    "aliases": [
+      "parameters",
+      "population parameter"
+    ],
+    "definition_prompt": "What is a numerical characteristic of the whole population that can be estimated from a sample?",
+    "scenario_prompt": "A college wants the average commute time of all its students. What do we call the exact average commute time of every student enrolled at the college this term?",
+    "safe_hint": "Think of the exact summary number for the whole population."
+  },
+  {
+    "section": "1.1",
+    "term": "Representative sample",
+    "definition": "A sample that contains the characteristics of the population.",
+    "example": "The 200 randomly picked books in the librarian's study are more likely to be a representative sample of the library's 20,000 books than a sample of only the books on one shelf.",
+    "aliases": [
+      "representative samples"
+    ],
+    "definition_prompt": "What is a subset of the population that contains the characteristics of the population?",
+    "scenario_prompt": "A librarian wants to know about all 20,000 books in a library and randomly picks 200 books from every section, so the 200 books have the same mix of types and ages as the whole library. What do we call those 200 books?",
+    "safe_hint": "Think of a subset whose characteristics match the whole population."
+  },
+  {
+    "section": "1.1",
+    "term": "Variable",
+    "definition": "Usually written with a capital letter such as X or Y, a variable is a characteristic or measurement that can be determined for each member of a population. Variables may be numerical or categorical.",
+    "example": "Commute time to campus, in minutes, is a variable that can be determined for each student.",
+    "aliases": [
+      "variables"
+    ],
+    "definition_prompt": "What characteristic or measurement, usually written with a capital letter such as X or Y, can be determined for each member of a population?",
+    "scenario_prompt": "In a study of college students, commute time to campus in minutes can be found for each student. What is commute time in this study?",
+    "safe_hint": "Think of one characteristic or measurement recorded for each member of the population."
+  },
+  {
+    "section": "1.1",
+    "term": "Numerical variable",
+    "definition": "A variable that takes on values with equal units, such as weight in pounds and time in hours. We can do math with them, like finding an average.",
+    "example": "The number of hours a student works at a job each week is a numerical variable.",
+    "aliases": [
+      "numerical variables",
+      "quantitative variable",
+      "quantitative variables"
+    ],
+    "definition_prompt": "What type of measurement takes on values with equal units, such as weight in pounds and time in hours, so that we can do math with them, like finding an average?",
+    "scenario_prompt": "A study records how many hours each student works at a job each week, and finding the average of these values makes sense. What type of measurement is hours worked each week?",
+    "safe_hint": "If you can find an average of the values and it makes sense, this is the type."
+  },
+  {
+    "section": "1.1",
+    "term": "Categorical variable",
+    "definition": "A variable that places the person or thing into a category. For example, party affiliation: Republican, Democrat, Independent. Finding an \"average party affiliation\" makes no sense.",
+    "example": "A student's major is a categorical variable.",
+    "aliases": [
+      "categorical variables",
+      "qualitative variable",
+      "qualitative variables"
+    ],
+    "definition_prompt": "What do we call a characteristic that places the person or thing into a group, such as party affiliation, where finding an average makes no sense?",
+    "scenario_prompt": "A study records each student's major, such as nursing, business, or art, placing each person into a group. What is this kind of characteristic called?",
+    "safe_hint": "Think of labels or groups, where an average would make no sense."
+  },
+  {
+    "section": "1.1",
+    "term": "Datum",
+    "definition": "A single value.",
+    "example": "In the OpenStax school-supplies study, one student's $150 is a datum.",
+    "aliases": [
+      "data point",
+      "single data value"
+    ],
+    "definition_prompt": "What is a single value?",
+    "scenario_prompt": "In a study of school supplies, one student reports spending $150. What is that one recorded value called?",
+    "safe_hint": "Think of just one recorded value, not the whole set."
+  },
+  {
+    "section": "1.1",
+    "term": "Mean",
+    "definition": "Add the values, then divide by how many values there are.",
+    "example": "For the exam scores 86, 75, and 92, the mean is (86 + 75 + 92) / 3 = 84.3.",
+    "aliases": [
+      "arithmetic mean"
+    ],
+    "definition_prompt": "What do you get when you add the values and then divide by how many values there are?",
+    "scenario_prompt": "For the quiz scores 7, 9, and 8, a student adds 7 + 9 + 8 and then divides by 3 to get 8. What is the result of this calculation called?",
+    "safe_hint": "Think of the steps: add the values, then divide by how many values there are."
+  },
+  {
+    "section": "1.1",
+    "term": "Proportion",
+    "definition": "A part divided by the whole (a fraction of the group).",
+    "example": "In a math class of 40 students with 22 men, the proportion of men is 22/40 = 0.55.",
+    "aliases": [
+      "proportions"
+    ],
+    "definition_prompt": "What is a part divided by the whole, or a fraction of the group?",
+    "scenario_prompt": "In a group of 40 students, 10 ride the bus, so 10 divided by 40 is 0.25. What is 0.25 called?",
+    "safe_hint": "Think of a part divided by the whole."
+  },
+  {
+    "section": "1.1",
+    "term": "Average",
+    "definition": "Also called mean; a single number that represents a typical value of the data.",
+    "example": "The average of the exam scores 86, 75, and 92 is 84.3.",
+    "aliases": [
+      "averages"
+    ],
+    "definition_prompt": "What is a single number that represents a typical value of a set of data?",
+    "scenario_prompt": "A report gives one quiz score, 8, as the typical value for a group of students. What is this value called?",
+    "safe_hint": "Think of one number that represents a typical value of the data."
+  },
+  {
+    "section": "1.2",
+    "term": "Qualitative data",
+    "definition": "The result of categorizing or describing attributes of a population. Qualitative data are also often called categorical data, and they are generally described by words or letters.",
+    "example": "Hair color, blood type, the car a person drives, and the street a person lives on are examples of qualitative data.",
+    "aliases": [
+      "categorical data",
+      "qualitative",
+      "categorical",
+      "ql"
+    ],
+    "definition_prompt": "What type of information comes from grouping or describing attributes of a population and is generally recorded as words or letters?",
+    "scenario_prompt": "A survey records the blood type and hair color of each visitor at a clinic. What type of information is being collected?",
+    "safe_hint": "Think of labels or groups described by words or letters rather than numbers you can average."
+  },
+  {
+    "section": "1.2",
+    "term": "Quantitative data",
+    "definition": "Data that are always numbers, resulting from counting or measuring attributes of a population. Quantitative data may be either discrete or continuous.",
+    "example": "Amount of money, pulse rate, weight, number of people living in your town, and number of students who take statistics are examples of quantitative data.",
+    "aliases": [
+      "numerical data",
+      "quantitative",
+      "numerical"
+    ],
+    "definition_prompt": "What type of information is always recorded as numbers resulting from counting or measuring attributes of a population?",
+    "scenario_prompt": "A nurse records each patient's pulse rate, weight, and number of visits this year. What broad type of information is the nurse collecting?",
+    "safe_hint": "Think of the broad category for information that is always numbers—either counted or measured."
+  },
+  {
+    "section": "1.2",
+    "term": "Quantitative discrete data",
+    "definition": "All data that are the result of counting. These data take on only certain numerical values, such as 0, 1, 2, or 3.",
+    "example": "The number of books in each student's backpack (3, 3, 4, 2, 1) and the number of pairs of shoes you own are quantitative discrete data.",
+    "aliases": [
+      "discrete data",
+      "discrete",
+      "quantitative discrete",
+      "qd"
+    ],
+    "definition_prompt": "What type of numerical information comes from counting and takes on only certain values such as 0, 1, 2, or 3?",
+    "scenario_prompt": "A student records the number of books inside five backpacks: 3, 3, 4, 2, and 1. What specific type of numerical information is this?",
+    "safe_hint": "Think of counted values—often starting with the phrase 'the number of.'"
+  },
+  {
+    "section": "1.2",
+    "term": "Quantitative continuous data",
+    "definition": "Data that are not only made up of counting numbers, but may include fractions, decimals, or irrational numbers. Continuous data are often the results of measurements like lengths, weights, or times.",
+    "example": "The weights of five backpacks in pounds (6.2, 7, 6.8, 9.1, 4.3) and the distance from your home to the nearest grocery store are quantitative continuous data.",
+    "aliases": [
+      "continuous data",
+      "continuous",
+      "quantitative continuous",
+      "qc"
+    ],
+    "definition_prompt": "What type of numerical information comes from measurements like lengths, weights, or times and may include fractions or decimals?",
+    "scenario_prompt": "A teacher weighs five backpacks and records 6.2, 7, 6.8, 9.1, and 4.3 pounds. What specific type of numerical information is this?",
+    "safe_hint": "Think of measured values that can include fractions or decimals, not just whole counts."
+  },
+  {
+    "section": "1.2",
+    "term": "Frequency",
+    "definition": "The number of times a value or category occurs (a count).",
+    "example": "At De Anza College in spring quarter, the frequency of full-time students was 9,200 and the frequency of part-time students was 13,296.",
+    "aliases": [
+      "frequencies"
+    ],
+    "definition_prompt": "In a table summarizing qualitative data, what is the number of times a value or category occurs?",
+    "scenario_prompt": "In a spring enrollment table, 9,200 students are listed as full-time and 13,296 are listed as part-time. What do we call each of these raw counts?",
+    "safe_hint": "Think of the plain count of how often a category appears, before dividing by the total."
+  },
+  {
+    "section": "1.2",
+    "term": "Relative frequency",
+    "definition": "The frequency divided by the total, often written as a percent.",
+    "example": "At De Anza College, 9,200 full-time students out of 22,496 total students gives a relative frequency of 40.9%.",
+    "aliases": [
+      "relative frequencies",
+      "relative frequency (percent)",
+      "relative frequency percent"
+    ],
+    "definition_prompt": "What value is found by dividing a category's count by the total, and is often written as a percent?",
+    "scenario_prompt": "A college divides its 9,200 full-time students by the 22,496 total students to get 40.9% for a summary table. What is this 40.9% value called?",
+    "safe_hint": "Think of the share or percent of the whole, found by dividing the count by the total."
+  },
+  {
+    "section": "1.2",
+    "term": "Pie chart",
+    "definition": "Categories of data are represented by wedges in a circle and are proportional in size to the percent of individuals in each category. Percents must add to 100%.",
+    "example": "A pie chart of De Anza College students by enrollment status shows two wedges: part-time (59.1%) and full-time (40.9%).",
+    "aliases": [
+      "pie graph",
+      "circle graph",
+      "pie charts"
+    ],
+    "definition_prompt": "What graph shows categories of qualitative data as wedges in a circle whose sizes match the percent in each category, requiring the percents to add to 100%?",
+    "scenario_prompt": "A report displays student enrollment as two wedges of a circle—59.1% part-time and 40.9% full-time—so the whole circle equals 100%. What kind of graph is this?",
+    "safe_hint": "Think of a circular graph cut into slices whose percents must total 100%."
+  },
+  {
+    "section": "1.2",
+    "term": "Bar graph",
+    "definition": "A graph in which the length of the bar for each category is proportional to the number or percent of individuals in each category. Bars may be vertical or horizontal.",
+    "example": "A bar graph of student ethnicity at De Anza College shows one bar for each group, with lengths proportional to the percent of students.",
+    "aliases": [
+      "bar chart",
+      "bar graphs",
+      "bar charts"
+    ],
+    "definition_prompt": "What visual display uses vertical or horizontal rectangles whose lengths are proportional to the number or percent of individuals in each category?",
+    "scenario_prompt": "A survey lets students check all streaming services they use, so the percents add to more than 100%, and the results are shown as vertical rectangles for each service. What kind of display is this?",
+    "safe_hint": "Think of a category display with vertical or horizontal rectangles that still works when percents do not add to 100%."
+  },
+  {
+    "section": "1.2",
+    "term": "Pareto chart",
+    "definition": "A bar graph with the bars sorted in order by category size (largest to smallest).",
+    "example": "A Pareto chart of De Anza College student ethnicity orders the bars from largest to smallest: Asian (36.1%), White (24.5%), Hispanic/Latino (17.1%), and so on.",
+    "aliases": [
+      "pareto graph",
+      "pareto",
+      "pareto charts"
+    ],
+    "definition_prompt": "What special bar graph has its bars sorted in order by category size, from largest to smallest?",
+    "scenario_prompt": "A college rearranges a bar graph of student majors so the tallest bar is on the left and the bars step down to the shortest on the right. What is this sorted bar graph called?",
+    "safe_hint": "Think of a bar graph ordered from largest category to smallest."
+  },
+  {
+    "section": "1.2",
+    "term": "Random sampling",
+    "definition": "A way of choosing a sample in which each member of a population initially has an equal chance of being selected for the sample.",
+    "example": "Simple random, stratified, cluster, and systematic sampling are all forms of random sampling.",
+    "aliases": [
+      "random sample"
+    ],
+    "definition_prompt": "What general approach to choosing a subset of a population ensures that each member initially has an equal chance of being selected?",
+    "scenario_prompt": "A researcher uses a fair chance-based method so that every resident in a town initially has the same chance of being chosen for a survey. What general approach is this?",
+    "safe_hint": "Think of the umbrella term for fair, chance-based selection methods where every member starts with an equal shot."
+  },
+  {
+    "section": "1.2",
+    "term": "Simple random sample",
+    "definition": "Any group of n individuals is equally likely to be chosen as any other group of n individuals. In other words, each sample of the same size has an equal chance of being selected.",
+    "example": "Putting all 31 classmates' names in a hat, shaking it, and picking three names without looking gives a simple random sample.",
+    "aliases": [
+      "simple random sampling",
+      "srs",
+      "simple random"
+    ],
+    "definition_prompt": "What method selects n individuals from a population so that every possible group of size n has an equal chance of being chosen?",
+    "scenario_prompt": "A student puts all 31 classmates' names in a hat, shakes it, closes her eyes, and pulls out three names for a study group. What kind of subset did she choose?",
+    "safe_hint": "Think of drawing names out of a hat so every group of size n is equally likely."
+  },
+  {
+    "section": "1.2",
+    "term": "Stratified sample",
+    "definition": "Divide the population into groups called strata, and then take a proportionate number from each stratum.",
+    "example": "Divide the college population by department, then choose a proportionate simple random sample from each department.",
+    "aliases": [
+      "stratified sampling",
+      "stratified",
+      "stratified random sample",
+      "stratified random sampling"
+    ],
+    "definition_prompt": "What method divides the population into groups and then takes a proportionate number of individuals from every group?",
+    "scenario_prompt": "A college divides all students by department and randomly selects a proportionate number of students from every single department. What method is this?",
+    "safe_hint": "Think of splitting the population into groups and taking SOME members from EVERY group."
+  },
+  {
+    "section": "1.2",
+    "term": "Cluster sample",
+    "definition": "Divide the population into clusters (groups), and then randomly select some of the clusters. All the members from these clusters are in the cluster sample.",
+    "example": "Number the departments at the college and randomly pick four. Everyone in those four departments is in the sample.",
+    "aliases": [
+      "cluster sampling",
+      "cluster",
+      "cluster random sample"
+    ],
+    "definition_prompt": "What method divides the population into groups, randomly selects some of those groups, and includes every member from the selected groups?",
+    "scenario_prompt": "A college numbers all its departments, randomly picks four departments, and surveys every student in those four departments. What method is this?",
+    "safe_hint": "Think of picking SOME groups at random and taking EVERY member inside them."
+  },
+  {
+    "section": "1.2",
+    "term": "Systematic sample",
+    "definition": "Randomly select a starting point and take every nth piece of data from a listing of the population.",
+    "example": "From a list of 20,000 phone numbers, randomly pick a starting number, then take every 50th number until you have 400.",
+    "aliases": [
+      "systematic sampling",
+      "systematic",
+      "systematic random sample"
+    ],
+    "definition_prompt": "What method randomly picks a starting point on a list of the population and then takes every nth item from the list?",
+    "scenario_prompt": "From a list of 20,000 phone numbers, a pollster randomly picks a starting spot and calls every 50th number until reaching 400 calls. What method is this?",
+    "safe_hint": "Think of picking a random start on a list and then taking every nth item."
+  },
+  {
+    "section": "1.2",
+    "term": "Convenience sample",
+    "definition": "Using results that are readily available. The results of convenience sampling may be very good in some cases and highly biased (favoring certain outcomes) in others.",
+    "example": "A software store interviews the customers who happen to be in the store browsing, or a staff member surveys students sitting in the cafeteria at noon on a Tuesday.",
+    "aliases": [
+      "convenience sampling",
+      "convenience"
+    ],
+    "definition_prompt": "What non-random method uses results that are readily available, which can sometimes be highly biased?",
+    "scenario_prompt": "A staff member wants to study student work hours and simply asks the students sitting in the cafeteria at noon on a Tuesday. What non-random method is this?",
+    "safe_hint": "Think of surveying whoever is easiest and closest to reach."
+  },
+  {
+    "section": "1.2",
+    "term": "Sampling error",
+    "definition": "Error caused by the actual process of sampling. For example, the sample may not be large enough. As a rule, the larger the sample, the smaller the sampling error.",
+    "example": "Because a small sample does not match the population exactly, its average differs slightly from the true population average.",
+    "aliases": [
+      "sampling errors"
+    ],
+    "definition_prompt": "What kind of difference is caused by the natural process of choosing a subset instead of the whole population—for example, when the subset is not large enough—and gets smaller as the subset grows?",
+    "scenario_prompt": "Even though a pollster uses a fair random method and accurate questions, the results from 25 people differ slightly from the true population value because only a small subset was chosen. What kind of discrepancy is this?",
+    "safe_hint": "Think of the natural discrepancy that shrinks when you collect a larger subset of the population."
+  },
+  {
+    "section": "1.2",
+    "term": "Nonsampling error",
+    "definition": "Error caused by factors not related to the sampling process. For example, a defective counting device.",
+    "example": "A bookstore weighs a sample of backpacks on a scale that reads 2 pounds too heavy, or a survey uses a confusing question.",
+    "aliases": [
+      "non-sampling error",
+      "non sampling error",
+      "nonsampling errors",
+      "non-sampling errors"
+    ],
+    "definition_prompt": "What kind of mistake is caused by factors unrelated to how individuals were chosen—such as a defective measuring device or a confusing survey question?",
+    "scenario_prompt": "A bookstore weighs backpacks on a scale that always reads 2 pounds too heavy. What kind of mistake does this faulty scale cause?",
+    "safe_hint": "Think of a problem with the equipment, recording, or question—not with how people were chosen."
+  },
+  {
+    "section": "1.2",
+    "term": "Sampling bias",
+    "definition": "Created when some members of the population are not as likely to be chosen as others. When sampling bias happens, we can draw incorrect conclusions about the population.",
+    "example": "Surveying only students in the cafeteria at noon on a Tuesday leaves out evening, weekend, and online students, creating sampling bias.",
+    "aliases": [
+      "bias",
+      "biased sample"
+    ],
+    "definition_prompt": "What problem occurs when some members of the population are not as likely to be chosen as others, which can lead to incorrect conclusions about the population?",
+    "scenario_prompt": "A campus survey is handed out only at noon on a weekday, so evening and online students have almost no chance of being chosen. What problem does this create?",
+    "safe_hint": "Think of an unfair selection process where some groups in the population are less likely to be picked."
+  },
+  {
+    "section": "1.2",
+    "term": "Self-selected sample",
+    "definition": "Responses only by people who choose to respond, such as call-in surveys, which are often unreliable.",
+    "example": "A radio station asks listeners to call in and vote on whether the city should build a new park.",
+    "aliases": [
+      "self-selected samples",
+      "self selected sample",
+      "self selected samples",
+      "self-selected",
+      "self selected",
+      "voluntary response sample",
+      "voluntary response",
+      "self-selected sampling",
+      "self selected sampling"
+    ],
+    "definition_prompt": "What unreliable group of responses comes only from people who choose to take part on their own, such as in a call-in poll?",
+    "scenario_prompt": "A radio station asks listeners to call in and vote on whether the city should build a new park. What type of unreliable group of respondents does this produce?",
+    "safe_hint": "Think of a call-in or online poll where participants decide on their own to answer."
+  },
+  {
+    "section": "1.2",
+    "term": "Undue influence",
+    "definition": "Collecting data or asking questions in a way that influences the response.",
+    "example": "Asking customers, 'How much do you love the delicious taste of Brand X?' pushes people toward a positive answer.",
+    "aliases": [],
+    "definition_prompt": "What critical-evaluation problem happens when data are collected or questions are worded in a way that pushes people toward a certain response?",
+    "scenario_prompt": "A survey asks customers, 'How much do you love the delicious taste of Brand X?' What critical-evaluation problem does this question have?",
+    "safe_hint": "Think of wording a question or collecting data in a pushy way that nudges the answer."
+  },
+  {
+    "section": "1.2",
+    "term": "Non-response",
+    "definition": "Refusal to participate in a study, which may leave the collected responses no longer representative of the population. Often, people with strong positive or negative opinions are the ones who answer.",
+    "example": "Many people ignore a mailed survey, leaving mostly responses from people with strong positive or negative opinions.",
+    "aliases": [
+      "nonresponse",
+      "non response",
+      "non-response bias",
+      "nonresponse bias",
+      "refusal to participate",
+      "non-response or refusal to participate"
+    ],
+    "definition_prompt": "What critical-evaluation problem happens when many chosen people do not answer or send back a survey, often leaving only people with strong positive or negative opinions?",
+    "scenario_prompt": "A town mails a survey to 1,000 households, but 850 throw it away and mostly angry or enthusiastic residents mail it back. What problem is this?",
+    "safe_hint": "Think of when many selected people leave a survey unanswered or ignore it, so the sample is no longer representative."
+  },
+  {
+    "section": "1.2",
+    "term": "Self-funded study",
+    "definition": "A study performed by a person or organization in order to support their claim. Don't automatically assume the study is good or bad; evaluate it on its merits.",
+    "example": "A study paid for by an energy drink company finds that students who drink its product get better grades.",
+    "aliases": [
+      "self-funded studies",
+      "self funded study",
+      "self funded studies",
+      "self-interest study",
+      "self-interest studies",
+      "self interest study",
+      "self-funded or self-interest study",
+      "self-funded or self-interest studies",
+      "self-funded"
+    ],
+    "definition_prompt": "What kind of investigation is paid for or performed by a person or organization to support their own claim, and should be evaluated carefully on its merits?",
+    "scenario_prompt": "An energy drink company pays for research claiming that students who drink its product earn higher grades. What kind of critical-evaluation concern is this?",
+    "safe_hint": "Think of research paid for by the very group that stands to benefit from the claim."
+  },
+  {
+    "section": "1.2",
+    "term": "Misleading use of data",
+    "definition": "Improperly displayed graphs, incomplete data, or lack of context.",
+    "example": "Showing a chart with missing categories or a cut-off scale without context so a small difference looks much bigger than it really is.",
+    "aliases": [
+      "misleading data",
+      "misleading graphs",
+      "misleading graph"
+    ],
+    "definition_prompt": "What critical-evaluation problem involves improperly displayed graphs, incomplete information, or a lack of context?",
+    "scenario_prompt": "A flyer displays a graph with missing categories and no context so that a minor difference looks dramatic. What critical-evaluation problem is this?",
+    "safe_hint": "Think of deceptive graphs, missing pieces, or leaving out important context."
+  },
+  {
+    "section": "1.3",
+    "term": "Level of measurement",
+    "definition": "The way a set of data is measured. Not every statistical operation can be used with every set of data.",
+    "example": "Nominal, ordinal, interval, and ratio are the four levels, from lowest to highest (memory tip: NOIR).",
+    "definition_prompt": "What term describes the way a set of data is recorded, which determines which statistical calculations make sense?",
+    "scenario_prompt": "Before choosing whether she can compute a mean or only count categories for a dataset, a researcher checks which of the four NOIR types the data belong to. What concept is she checking?",
+    "safe_hint": "Remember the memory tip NOIR, which sorts data types from lowest to highest.",
+    "aliases": [
+      "levels of measurement",
+      "measurement level",
+      "measurement levels"
+    ]
+  },
+  {
+    "section": "1.3",
+    "term": "Nominal scale",
+    "definition": "Qualitative data that are names, labels, or categories with no order. Nominal data cannot be used in calculations.",
+    "example": "Favorite food, smartphone brand, your major, yes or no answers, or ZIP codes.",
+    "definition_prompt": "Which type of qualitative data consists only of names, labels, or categories with no natural order and cannot be used in calculations?",
+    "scenario_prompt": "A survey records each shopper's favorite grocery store brand and home ZIP code. What type of data classification is this?",
+    "safe_hint": "This is the lowest of the four NOIR types: labels only, with no ranking.",
+    "aliases": [
+      "nominal",
+      "nominal level",
+      "nominal data",
+      "nominal scale level"
+    ]
+  },
+  {
+    "section": "1.3",
+    "term": "Ordinal scale",
+    "definition": "Qualitative data that can be put in order, but the differences between values cannot be measured. Ordinal data cannot be used in calculations.",
+    "example": "A top-five list of national parks; survey answers of excellent, good, satisfactory, or unsatisfactory; or 1-to-5-star ratings.",
+    "definition_prompt": "Which type of qualitative data can be ranked from lowest to highest, even though the gaps between values cannot be measured?",
+    "scenario_prompt": "Customers rate a new coffee shop as poor, fair, good, or excellent on a comment card. Which of the four NOIR classifications fits these ratings?",
+    "safe_hint": "Values can be ranked from low to high, like 1-to-5 stars, but you cannot subtract them.",
+    "aliases": [
+      "ordinal",
+      "ordinal level",
+      "ordinal data",
+      "ordinal scale level"
+    ]
+  },
+  {
+    "section": "1.3",
+    "term": "Interval scale",
+    "definition": "Numerical data with a definite order where differences make sense, but there is no true zero (zero does not mean \"none\"). Ratios do not make sense.",
+    "example": "Temperature in °F or °C: 100° minus 60° is 40°, so differences make sense, but 0° is not \"no temperature\" (-10°F exists).",
+    "definition_prompt": "Which type of numerical data has a clear order and meaningful differences, but no true zero so that \"twice as much\" does not make sense?",
+    "scenario_prompt": "A weather station records noon temperatures in degrees Fahrenheit, where 80°F is 40° warmer than 40°F but not twice as hot. Which NOIR classification is this?",
+    "safe_hint": "Subtraction works here, but zero is just a point on the number line, not \"none.\"",
+    "aliases": [
+      "interval",
+      "interval level",
+      "interval data",
+      "interval scale level"
+    ]
+  },
+  {
+    "section": "1.3",
+    "term": "Ratio scale",
+    "definition": "Numerical data with an order, meaningful differences, and a true zero, so ratios can be calculated. Ratio data give the most information.",
+    "example": "Exam scores out of 100, hours worked, money spent, or distance (0 means none, and a score of 80 is twice a score of 40).",
+    "definition_prompt": "Which type of numerical data has an order, meaningful differences, and a true zero so that \"twice as much\" makes sense?",
+    "scenario_prompt": "A fitness tracker records the number of miles walked each day, where 0 miles means no walking and 6 miles is twice as far as 3 miles. Which NOIR classification is this?",
+    "safe_hint": "This is the highest NOIR type: zero really means none, so you can compare how many times bigger one value is.",
+    "aliases": [
+      "ratio",
+      "ratio level",
+      "ratio data",
+      "ratio scale level"
+    ]
+  },
+  {
+    "section": "1.3",
+    "term": "Frequency table",
+    "definition": "A table that organizes a dataset to show how often each value occurs, often alongside relative and cumulative relative columns.",
+    "example": "A summary listing each number of days worked (0 through 6) alongside how many of the 25 students gave each answer.",
+    "definition_prompt": "What organized summary lists each data value alongside how many times it occurs in a dataset?",
+    "scenario_prompt": "After recording the number of pets owned by 30 households, a student arranges the counts for 0, 1, 2, and 3 pets into neat rows and columns. What did the student make?",
+    "safe_hint": "It is a two-or-more-column chart of numbers that shows the count for each value.",
+    "aliases": [
+      "frequency tables"
+    ]
+  },
+  {
+    "section": "1.3",
+    "term": "Cumulative relative frequency",
+    "definition": "The running total of the relative frequencies. For each row, add that row's relative frequency to all of the relative frequencies above it.",
+    "example": "In a table of days worked per week by 25 students, a cumulative relative frequency of 0.68 in the row for 3 days means 68% work 3 or fewer days a week.",
+    "definition_prompt": "What is the running total of proportions in an ordered table, found by adding each row's proportion to all the rows above it?",
+    "scenario_prompt": "In a table of weekly commute times, a student looks at the column showing that 0.68 (68%) of drivers commute 30 minutes or less. Which column is the student reading?",
+    "safe_hint": "This column tells you what fraction of the data is at or below each value, ending at 1 (100%).",
+    "aliases": [
+      "cumulative relative frequencies",
+      "crf"
+    ]
+  },
+  {
+    "section": "1.3",
+    "term": "Rounding rule",
+    "definition": "Carry your final answer to one more decimal place than the original data. Round only the final answer, not the steps along the way.",
+    "example": "The mean of the whole-number quiz scores 4, 6, and 9 is 6.3 (carried to one decimal place).",
+    "definition_prompt": "What guideline says to carry your final answer to one more decimal place than the original data and wait until the last step to shorten digits?",
+    "scenario_prompt": "When finding the mean of whole-number quiz scores 4, 6, and 9, a student keeps extra digits during the work and writes the final answer as 6.3. Which class guideline is she following?",
+    "safe_hint": "It tells you how many decimal places to keep at the very end of a calculation.",
+    "aliases": [
+      "rounding"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Observational study",
+    "definition": "A study in which the researcher observes and measures variables without assigning treatments or trying to influence the subjects.",
+    "example": "Surveying 200 college students about how much coffee they already drink and comparing their GPAs without assigning anyone to drink coffee.",
+    "definition_prompt": "What type of research design simply watches and measures variables without assigning treatments or trying to influence the subjects?",
+    "scenario_prompt": "A researcher surveys 200 adults about whether they take vitamin E and compares their health records without telling anyone what to take. What type of research design is this?",
+    "safe_hint": "Here the researcher only looks at what people already do and cannot prove cause and effect.",
+    "aliases": [
+      "observational studies",
+      "observational"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Experiment",
+    "definition": "A study in which the researcher intentionally manipulates one variable (assigning treatments to subjects) and measures the resulting changes in another variable.",
+    "example": "Randomly dividing 400 adults into two groups, assigning one group to take aspirin and the other to take a placebo for three years, and counting heart attacks.",
+    "definition_prompt": "What type of study intentionally manipulates one variable by assigning treatments to subjects and measures the resulting change in another variable?",
+    "scenario_prompt": "Researchers assign half of 300 volunteers by chance to a new stretching routine and half to their usual routine, then measure flexibility after six weeks. What kind of study is this?",
+    "safe_hint": "Unlike just watching, the researcher actively assigns conditions to test cause and effect.",
+    "aliases": [
+      "experiments",
+      "randomized experiment",
+      "experimental study"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Explanatory variable",
+    "definition": "The variable the researcher manipulates or believes causes a change in another variable.",
+    "example": "In the aspirin and heart attack study, whether a participant takes aspirin or a placebo.",
+    "definition_prompt": "In a study, what do we call the factor that the researcher manipulates or believes causes a change in the outcome?",
+    "scenario_prompt": "In a trial testing whether a daily aspirin pill lowers heart attack risk, researchers assign each person either aspirin or a sugar pill. What role does the type of pill play?",
+    "safe_hint": "Think of the factor that is thought to cause or drive the change.",
+    "aliases": [
+      "explanatory variables",
+      "explanatory"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Response variable",
+    "definition": "The affected variable that the researcher measures as the outcome.",
+    "example": "In the aspirin and heart attack study, whether a participant had a heart attack.",
+    "definition_prompt": "In a study, what do we call the affected outcome that the researcher measures at the end?",
+    "scenario_prompt": "In a three-year trial testing daily aspirin against a sugar pill, researchers record whether each participant had a heart attack. What role does having a heart attack play?",
+    "safe_hint": "This is the result or outcome that reacts to the treatment.",
+    "aliases": [
+      "response variables",
+      "response"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Lurking variable",
+    "definition": "An additional variable that is not measured or controlled in a study but can cloud the relationship between the variables being studied.",
+    "example": "In a vitamin E survey, unmeasured health habits like regular exercise, diet, or not smoking.",
+    "definition_prompt": "What do we call an extra unmeasured and uncontrolled factor that can cloud the relationship between the two factors being studied?",
+    "scenario_prompt": "A survey links drinking coffee to higher college grades, but the study never measured how many hours each student sleeps or studies. What kind of hidden factor is study time?",
+    "safe_hint": "Think of a hidden factor sitting in the background that was not measured.",
+    "aliases": [
+      "lurking variables",
+      "lurking"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Confounding",
+    "definition": "A situation in which the effects of two or more variables on the response variable cannot be separated, so we cannot tell which variable caused the change.",
+    "example": "In a coffee and GPA survey, study hours and daily coffee intake are mixed together, so researchers cannot tell which one explains the higher GPAs.",
+    "definition_prompt": "What situation happens when the effects of two or more variables on the response variable cannot be separated, so we cannot tell which one caused the change?",
+    "scenario_prompt": "A gym gives a new protein shake only to morning members and sees faster strength gains, making it impossible to separate the shake's effect from the time of day. What problem is this?",
+    "safe_hint": "Two influences are tangled together so you cannot tell which one caused the outcome.",
+    "aliases": []
+  },
+  {
+    "section": "1.4",
+    "term": "Confounding variable",
+    "definition": "A variable whose effect on the response variable is mixed up with the explanatory variable, making it impossible to tell which one caused the difference.",
+    "example": "Study hours in a survey of coffee drinkers and GPA, if coffee drinkers also tend to study longer.",
+    "definition_prompt": "What specific factor has an effect on the response that gets mixed up with the explanatory factor, making it impossible to tell which one caused the difference?",
+    "scenario_prompt": "In a study comparing two tutoring apps, one app is used only by honors students, so academic background gets mixed up with the app being tested. What do we call academic background here?",
+    "safe_hint": "Name the specific extra factor whose effect is tangled up with the treatment.",
+    "aliases": [
+      "confounding variables",
+      "confounder",
+      "confounders"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Treatments",
+    "definition": "The different values or conditions of the explanatory variable assigned to groups in an experiment.",
+    "example": "Aspirin and a placebo in the heart attack experiment.",
+    "definition_prompt": "What do we call the different values or conditions of the explanatory variable that are assigned to groups in an experiment?",
+    "scenario_prompt": "In a plant growth study, one group of tomato plants receives 10 mL of fertilizer, a second group receives 20 mL, and a third group receives plain water. What are these three conditions called?",
+    "safe_hint": "These are the specific conditions given to each group being compared.",
+    "aliases": [
+      "treatment"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Experimental unit",
+    "definition": "A single object or individual to be measured in an experiment. When experimental units are people, they are often called subjects or participants.",
+    "example": "Each individual person among the 400 participants in the aspirin study.",
+    "definition_prompt": "What is a single object or individual measured in a randomized trial?",
+    "scenario_prompt": "A biologist tests three soil mixes on 60 potted bean plants and measures the height of each individual plant after four weeks. What is one bean plant called in this study?",
+    "safe_hint": "It is one single item, animal, or person assigned to a group and measured.",
+    "aliases": [
+      "experimental units",
+      "subject",
+      "subjects",
+      "participant",
+      "participants"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Control group",
+    "definition": "A baseline treatment group set aside for comparison that does not receive the active treatment (often receiving a placebo or standard care).",
+    "example": "The group in the aspirin study that took a daily placebo instead of aspirin so researchers could compare heart attack rates.",
+    "definition_prompt": "What is the baseline set of subjects kept for comparison that does not receive the active treatment?",
+    "scenario_prompt": "In a study of a new sleep aid, half the volunteers take the new medicine and the other half take an inactive pill so researchers have a baseline to compare against. What is the baseline set called?",
+    "safe_hint": "You need this comparison baseline to see whether the active treatment actually worked.",
+    "aliases": [
+      "control groups",
+      "control"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Placebo",
+    "definition": "An inactive treatment (such as a sugar pill) that cannot directly influence the response variable, used to balance the effect of participating in a study.",
+    "example": "A sugar pill given daily to the comparison group in a headache or aspirin trial.",
+    "definition_prompt": "What is an inactive treatment, such as a sugar pill, that cannot directly affect the response variable and is used to balance the effect of taking part in a study?",
+    "scenario_prompt": "In a migraine trial, the comparison group takes a capsule that looks identical to the real medicine but contains only harmless starch. What is this inactive capsule called?",
+    "safe_hint": "It is a fake or inactive treatment given so everyone goes through the same routine.",
+    "aliases": [
+      "placebos"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Placebo effect",
+    "definition": "A measurable change in the response variable that occurs because a participant believes they are receiving an active treatment, even when the treatment is inactive.",
+    "example": "Patients reporting less headache pain after taking a sugar pill simply because they expect the pill to help.",
+    "definition_prompt": "What do we call a measurable change in the response variable that happens because a participant believes they are getting an active treatment, even when it is inactive?",
+    "scenario_prompt": "Several volunteers in a pain trial report real relief after taking a harmless sugar pill simply because they expected it to work. What is this phenomenon called?",
+    "safe_hint": "Expecting a treatment to work can produce a real change by itself.",
+    "aliases": [
+      "power of suggestion"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Blinding",
+    "definition": "Keeping people involved in an experiment from knowing who is receiving the active treatment and who is receiving the placebo or control treatment.",
+    "example": "Using plain unlabeled cups in a juice taste test so tasters and servers do not know which brand is in each cup.",
+    "definition_prompt": "What practice keeps people involved in an experiment from knowing who gets the active treatment and who gets the placebo or control treatment?",
+    "scenario_prompt": "During a fruit juice taste test, researchers pour every sample into plain unlabeled cups so tasters cannot tell which brand they are drinking. What technique is this?",
+    "safe_hint": "Hiding who got which treatment prevents expectations from biasing the results.",
+    "aliases": [
+      "masking",
+      "blinding (masking)",
+      "blind"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Single-blind experiment",
+    "definition": "An experiment in which either the subjects or the researchers working with them do not know which treatment each subject receives (usually the subjects are blinded).",
+    "example": "A medical trial where participants do not know whether their daily pill is aspirin or a placebo, while the doctors running the trial do know.",
+    "definition_prompt": "What kind of trial keeps only one side (usually the subjects, not the researchers) from knowing which treatment each subject receives?",
+    "scenario_prompt": "In a three-year aspirin trial, the participants do not know whether they take aspirin or a placebo, but the doctors checking on them do know. What design is this?",
+    "safe_hint": "Only one side is kept in the dark about who got the active treatment.",
+    "aliases": [
+      "single-blind",
+      "single blind",
+      "single blind experiment"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Double-blind experiment",
+    "definition": "An experiment in which neither the subjects nor the researchers interacting with them know who is receiving which treatment.",
+    "example": "A headache pill study where neither the patients nor the doctors evaluating their symptoms know who got the real pill and who got the placebo.",
+    "definition_prompt": "What kind of trial keeps both the subjects and the researchers interacting with them from knowing who receives which treatment?",
+    "scenario_prompt": "In a headache pill trial, neither the patients nor the doctors rating their symptoms know who received the real medicine and who received the placebo. What design is this?",
+    "safe_hint": "Both sides are kept in the dark so neither expectations nor subtle cues bias the results.",
+    "aliases": [
+      "double-blind",
+      "double blind",
+      "double blind experiment"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Random assignment",
+    "definition": "Using a chance process to assign experimental units to treatment groups so that lurking variables are spread roughly equally across all groups.",
+    "example": "Randomly dividing 400 participants into the aspirin group and the placebo group instead of letting them choose.",
+    "definition_prompt": "What process uses chance to place experimental units into treatment groups so that lurking variables are balanced across all groups?",
+    "scenario_prompt": "A researcher flips a coin or uses a computer generator to place 200 volunteers into either the aspirin group or the placebo group rather than letting them pick. What step is this?",
+    "safe_hint": "This chance-based step splits the sample into groups and lets us claim cause and effect.",
+    "aliases": [
+      "randomization"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Institutional Review Board (IRB)",
+    "definition": "An oversight committee at a college, university, or research institution that reviews and must approve planned studies involving human participants before data collection begins.",
+    "example": "A college committee that reviews a proposed student sleep study to verify risks are minimized before any students are recruited.",
+    "definition_prompt": "What oversight committee at a college or research center must check and approve planned studies involving human participants before data collection begins?",
+    "scenario_prompt": "Before recruiting volunteers for a new sleep study, a psychology professor submits her study plan to a campus ethics committee for formal approval. What committee is this?",
+    "safe_hint": "This three-letter campus group protects human participants before a study can start.",
+    "aliases": [
+      "irb",
+      "institutional review board"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Informed consent",
+    "definition": "A legal and ethical requirement that participants have the study's purpose and risks clearly explained to them and agree in writing to participate before the study starts.",
+    "example": "Giving volunteers a clear written explanation of a study's purpose and possible risks and having them sign before taking part.",
+    "definition_prompt": "What legal and ethical requirement ensures participants have a study's purpose and risks clearly explained and agree in writing before taking part?",
+    "scenario_prompt": "Before joining a nutrition trial, each volunteer reads a plain-English sheet describing possible side effects and signs a form agreeing to participate. What ethical requirement is this?",
+    "safe_hint": "Participants must know the risks and sign their agreement before the study begins.",
+    "aliases": [
+      "written informed consent"
+    ]
+  },
+  {
+    "section": "1.4",
+    "term": "Confidentiality",
+    "definition": "The researcher's responsibility to guard data collected from individuals so their identities and personal information are protected.",
+    "example": "Safely storing survey responses and making sure combinations of rare traits cannot be used to identify an individual participant.",
+    "definition_prompt": "What is the researcher's ethical duty to guard data collected from individuals so their identities and personal information stay protected?",
+    "scenario_prompt": "A campus survey team locks away student records and removes identifying details so no one can trace an answer back to a specific person. What ethical protection is this?",
+    "safe_hint": "It means keeping each participant's identity and personal answers safe from exposure.",
+    "aliases": [
+      "privacy",
+      "confidentiality (privacy)"
+    ]
+  }
+];
+  // ======================= END OF TERMS ==================================
+
+  var EQUIVALENT_PAIRS = [["Mean", "Average"]];
+
+  var RELATED = {
+  "Statistics": [
+    "Statistic",
+    "Descriptive statistics",
+    "Inferential statistics",
+    "Data"
+  ],
+  "Statistic": [
+    "Statistics",
+    "Parameter",
+    "Data"
+  ],
+  "Data": [
+    "Datum",
+    "Statistics",
+    "Variable"
+  ],
+  "Datum": [
+    "Data",
+    "Variable"
+  ],
+  "Descriptive statistics": [
+    "Inferential statistics",
+    "Statistics"
+  ],
+  "Inferential statistics": [
+    "Descriptive statistics",
+    "Statistics",
+    "Parameter"
+  ],
+  "Population": [
+    "Sample",
+    "Parameter",
+    "Sampling"
+  ],
+  "Sample": [
+    "Sampling",
+    "Population",
+    "Representative sample",
+    "Statistic"
+  ],
+  "Sampling": [
+    "Sample",
+    "Population",
+    "Representative sample"
+  ],
+  "Parameter": [
+    "Statistic",
+    "Population",
+    "Sample"
+  ],
+  "Representative sample": [
+    "Sample",
+    "Sampling",
+    "Population"
+  ],
+  "Variable": [
+    "Numerical variable",
+    "Categorical variable",
+    "Data"
+  ],
+  "Numerical variable": [
+    "Categorical variable",
+    "Variable"
+  ],
+  "Categorical variable": [
+    "Numerical variable",
+    "Variable"
+  ],
+  "Mean": [
+    "Proportion",
+    "Statistic",
+    "Parameter"
+  ],
+  "Average": [
+    "Proportion",
+    "Statistic",
+    "Parameter"
+  ],
+  "Proportion": [
+    "Mean",
+    "Average",
+    "Statistic"
+  ],
+  "Qualitative data": [
+    "Quantitative data",
+    "Quantitative discrete data",
+    "Quantitative continuous data",
+    "Frequency"
+  ],
+  "Quantitative data": [
+    "Qualitative data",
+    "Quantitative discrete data",
+    "Quantitative continuous data"
+  ],
+  "Quantitative discrete data": [
+    "Quantitative continuous data",
+    "Quantitative data",
+    "Qualitative data",
+    "Frequency"
+  ],
+  "Quantitative continuous data": [
+    "Quantitative discrete data",
+    "Quantitative data",
+    "Qualitative data"
+  ],
+  "Frequency": [
+    "Relative frequency",
+    "Qualitative data",
+    "Bar graph",
+    "Quantitative discrete data"
+  ],
+  "Relative frequency": [
+    "Frequency",
+    "Pie chart",
+    "Bar graph",
+    "Pareto chart"
+  ],
+  "Pie chart": [
+    "Bar graph",
+    "Pareto chart",
+    "Relative frequency"
+  ],
+  "Bar graph": [
+    "Pareto chart",
+    "Pie chart",
+    "Frequency",
+    "Relative frequency"
+  ],
+  "Pareto chart": [
+    "Bar graph",
+    "Pie chart",
+    "Relative frequency"
+  ],
+  "Random sampling": [
+    "Simple random sample",
+    "Stratified sample",
+    "Cluster sample",
+    "Systematic sample",
+    "Convenience sample"
+  ],
+  "Simple random sample": [
+    "Random sampling",
+    "Stratified sample",
+    "Cluster sample",
+    "Systematic sample",
+    "Convenience sample"
+  ],
+  "Stratified sample": [
+    "Cluster sample",
+    "Simple random sample",
+    "Systematic sample",
+    "Random sampling"
+  ],
+  "Cluster sample": [
+    "Stratified sample",
+    "Simple random sample",
+    "Systematic sample",
+    "Convenience sample"
+  ],
+  "Systematic sample": [
+    "Simple random sample",
+    "Stratified sample",
+    "Cluster sample",
+    "Random sampling"
+  ],
+  "Convenience sample": [
+    "Self-selected sample",
+    "Simple random sample",
+    "Cluster sample",
+    "Sampling bias"
+  ],
+  "Sampling error": [
+    "Nonsampling error",
+    "Sampling bias",
+    "Non-response"
+  ],
+  "Nonsampling error": [
+    "Sampling error",
+    "Sampling bias",
+    "Undue influence",
+    "Misleading use of data"
+  ],
+  "Sampling bias": [
+    "Sampling error",
+    "Nonsampling error",
+    "Convenience sample",
+    "Self-selected sample",
+    "Non-response"
+  ],
+  "Self-selected sample": [
+    "Convenience sample",
+    "Non-response",
+    "Sampling bias",
+    "Undue influence"
+  ],
+  "Undue influence": [
+    "Nonsampling error",
+    "Misleading use of data",
+    "Self-funded study",
+    "Sampling bias"
+  ],
+  "Non-response": [
+    "Self-selected sample",
+    "Sampling bias",
+    "Sampling error",
+    "Nonsampling error"
+  ],
+  "Self-funded study": [
+    "Undue influence",
+    "Misleading use of data",
+    "Sampling bias",
+    "Self-selected sample"
+  ],
+  "Misleading use of data": [
+    "Undue influence",
+    "Self-funded study",
+    "Nonsampling error",
+    "Pie chart"
+  ],
+  "Level of measurement": [
+    "Nominal scale",
+    "Ordinal scale",
+    "Interval scale",
+    "Ratio scale"
+  ],
+  "Nominal scale": [
+    "Ordinal scale",
+    "Interval scale",
+    "Ratio scale",
+    "Level of measurement"
+  ],
+  "Ordinal scale": [
+    "Nominal scale",
+    "Interval scale",
+    "Ratio scale",
+    "Level of measurement"
+  ],
+  "Interval scale": [
+    "Ratio scale",
+    "Ordinal scale",
+    "Nominal scale",
+    "Level of measurement"
+  ],
+  "Ratio scale": [
+    "Interval scale",
+    "Ordinal scale",
+    "Nominal scale",
+    "Level of measurement"
+  ],
+  "Frequency table": [
+    "Cumulative relative frequency",
+    "Rounding rule",
+    "Level of measurement"
+  ],
+  "Cumulative relative frequency": [
+    "Frequency table",
+    "Rounding rule",
+    "Ordinal scale",
+    "Ratio scale"
+  ],
+  "Rounding rule": [
+    "Frequency table",
+    "Cumulative relative frequency",
+    "Level of measurement"
+  ],
+  "Observational study": [
+    "Experiment",
+    "Confounding",
+    "Lurking variable"
+  ],
+  "Experiment": [
+    "Observational study",
+    "Random assignment",
+    "Treatments",
+    "Control group"
+  ],
+  "Explanatory variable": [
+    "Response variable",
+    "Lurking variable",
+    "Confounding variable",
+    "Treatments"
+  ],
+  "Response variable": [
+    "Explanatory variable",
+    "Lurking variable",
+    "Confounding variable"
+  ],
+  "Lurking variable": [
+    "Confounding variable",
+    "Confounding",
+    "Explanatory variable",
+    "Response variable"
+  ],
+  "Confounding": [
+    "Confounding variable",
+    "Lurking variable",
+    "Observational study"
+  ],
+  "Confounding variable": [
+    "Lurking variable",
+    "Confounding",
+    "Explanatory variable",
+    "Response variable"
+  ],
+  "Treatments": [
+    "Explanatory variable",
+    "Control group",
+    "Placebo",
+    "Experimental unit"
+  ],
+  "Experimental unit": [
+    "Treatments",
+    "Control group",
+    "Random assignment"
+  ],
+  "Control group": [
+    "Placebo",
+    "Treatments",
+    "Random assignment",
+    "Experiment"
+  ],
+  "Placebo": [
+    "Placebo effect",
+    "Control group",
+    "Blinding",
+    "Treatments"
+  ],
+  "Placebo effect": [
+    "Placebo",
+    "Blinding",
+    "Control group",
+    "Confounding"
+  ],
+  "Blinding": [
+    "Single-blind experiment",
+    "Double-blind experiment",
+    "Placebo",
+    "Control group"
+  ],
+  "Single-blind experiment": [
+    "Double-blind experiment",
+    "Blinding",
+    "Experiment",
+    "Placebo"
+  ],
+  "Double-blind experiment": [
+    "Single-blind experiment",
+    "Blinding",
+    "Experiment",
+    "Placebo"
+  ],
+  "Random assignment": [
+    "Experiment",
+    "Control group",
+    "Treatments",
+    "Experimental unit"
+  ],
+  "Institutional Review Board (IRB)": [
+    "Informed consent",
+    "Confidentiality"
+  ],
+  "Informed consent": [
+    "Institutional Review Board (IRB)",
+    "Confidentiality"
+  ],
+  "Confidentiality": [
+    "Informed consent",
+    "Institutional Review Board (IRB)"
+  ]
+};
+
+  // ---------------------------------------------------------------- utils
+  function shuffled(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function key(t) { return t.section + "|" + t.term; }
+  function sections() {
+    var out = [];
+    TERMS.forEach(function (t) { if (out.indexOf(t.section) < 0) out.push(t.section); });
+    return out;
+  }
+  function poolForSections(selectedSecs) {
+    return TERMS.filter(function (t) { return selectedSecs.indexOf(t.section) >= 0; });
+  }
+  function fmtTime(ms) {
+    var s = Math.round(ms / 1000);
+    var m = Math.floor(s / 60);
+    s = s % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  // ------------------------------------------------------------- grading
+  function normalize(s) {
+    s = String(s == null ? "" : s).toLowerCase();
+    s = s.replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u201c\u201d]/g, '"');
+    s = s.replace(/[^a-z0-9' ]+/g, " ").replace(/'/g, "");
+    s = s.replace(/\s+/g, " ").trim();
+    s = s.replace(/^(?:(?:a|an|the)\s+)+/, "");
+    return s;
+  }
+  function singularForms(w) {
+    var out = [w];
+    if (w.length > 3 && /ies$/.test(w)) out.push(w.slice(0, -3) + "y");
+    if (w.length > 3 && /(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0, -2));
+    if (w.length > 2 && /s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0, -1));
+    return out;
+  }
+  function numberVariants(phrase) {
+    var words = phrase.split(" ").filter(Boolean);
+    var combos = [[]];
+    words.forEach(function (w) {
+      var forms = singularForms(w);
+      var next = [];
+      combos.forEach(function (c) { forms.forEach(function (f) { next.push(c.concat([f])); }); });
+      combos = next;
+    });
+    var set = {};
+    combos.forEach(function (c) { set[c.join(" ")] = true; });
+    set[phrase] = true;
+    return Object.keys(set);
+  }
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[n];
+  }
+  function typoTolerance(len) { return len >= 10 ? 2 : (len >= 5 ? 1 : 0); }
+
+  function acceptedForms(term) {
+    return [term.term].concat(term.aliases || []).map(normalize).filter(Boolean);
+  }
+  var OWNER = null;
+  function ownerMap() {
+    if (OWNER) return OWNER;
+    OWNER = {};
+    TERMS.forEach(function (t) {
+      acceptedForms(t).forEach(function (f) {
+        numberVariants(f).forEach(function (v) {
+          if (!(v in OWNER)) OWNER[v] = [];
+          if (OWNER[v].indexOf(key(t)) < 0) OWNER[v].push(key(t));
+        });
+      });
+    });
+    return OWNER;
+  }
+  function equivalentsOf(term) {
+    var out = [];
+    EQUIVALENT_PAIRS.forEach(function (p) {
+      var other = p[0] === term.term ? p[1] : (p[1] === term.term ? p[0] : null);
+      if (other) TERMS.forEach(function (t) { if (t.term === other) out.push(t); });
+    });
+    return out;
+  }
+
+  function gradeAnswer(input, term) {
+    var typed = normalize(input);
+    if (!typed) return { correct: false, kind: "blank", note: "" };
+    var forms = acceptedForms(term);
+    if (typed === forms[0]) return { correct: true, kind: "exact", note: "" };
+    if (forms.indexOf(typed) >= 0) return { correct: true, kind: "alias", note: "" };
+
+    var typedVariants = numberVariants(typed);
+    var i, j;
+
+    var owners = ownerMap();
+    var named = [];
+    (owners[typed] || []).forEach(function (k) { if (named.indexOf(k) < 0) named.push(k); });
+    var eq = equivalentsOf(term);
+    if (named.length) {
+      for (i = 0; i < eq.length; i++) {
+        if (named.indexOf(key(eq[i])) >= 0) {
+          return { correct: true, kind: "equivalent", note: term.term + " and " + eq[i].term + " mean the same thing here." };
+        }
+      }
+      return { correct: false, kind: "wrong", note: "" };
+    }
+
+    for (i = 0; i < forms.length; i++) {
+      var fv = numberVariants(forms[i]);
+      for (j = 0; j < typedVariants.length; j++) {
+        if (fv.indexOf(typedVariants[j]) >= 0) return { correct: true, kind: "plural", note: "" };
+      }
+    }
+
+    if (term.term === "Interval scale" && (typed === "internal" || typed === "internal scale")) {
+      return { correct: false, kind: "wrong", note: "" };
+    }
+
+    var best = Infinity, bestForm = "";
+    forms.forEach(function (f) {
+      var d = levenshtein(typed, f);
+      if (d < best) { best = d; bestForm = f; }
+    });
+    if (best > 0 && best <= typoTolerance(bestForm.length)) {
+      var eqKeys = eq.map(key);
+      var minOther = Infinity;
+      TERMS.forEach(function (other) {
+        if (key(other) === key(term) || eqKeys.indexOf(key(other)) >= 0) return;
+        acceptedForms(other).forEach(function (f) {
+          numberVariants(f).forEach(function (v) {
+            var d = levenshtein(typed, v);
+            if (d < minOther) minOther = d;
+          });
+        });
+      });
+      if (minOther <= best) return { correct: false, kind: "wrong", note: "" };
+      return { correct: true, kind: "typo", note: "Accepted with a small spelling slip. The exact spelling is \u201c" + term.term + "\u201d." };
+    }
+    return { correct: false, kind: "wrong", note: "" };
+  }
+
+  // Export for automated testing in Node; does nothing in the browser.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { TERMS: TERMS, gradeAnswer: gradeAnswer, normalize: normalize, levenshtein: levenshtein };
+  }
+  if (typeof document === "undefined") return;
+
+  // ------------------------------------------------------------------ UI
+  function $(id) { return document.getElementById(id); }
+  var el = {
+    start: $("startScreen"), quiz: $("quizScreen"), summary: $("summaryScreen"),
+    sectionTabs: $("sectionTabs"), poolStatus: $("poolStatus"), selectAllSecBtn: $("selectAllSecBtn"),
+    lengthChips: $("lengthChips"), lengthAllBtn: $("lengthAllBtn"), startBtn: $("startBtn"),
+    qCounter: $("qCounter"), scoreText: $("scoreText"), streakText: $("streakText"),
+    progressBar: $("progressBar"), progressFill: $("progressFill"),
+    promptLabel: $("promptLabel"), qSection: $("qSection"), promptText: $("promptText"),
+    mcArea: $("mcArea"), saArea: $("saArea"), answerInput: $("answerInput"), submitBtn: $("submitBtn"),
+    hintBtn: $("hintBtn"), showBtn: $("showBtn"), hintBox: $("hintBox"),
+    feedback: $("feedback"), fbStatus: $("fbStatus"), fbNote: $("fbNote"), fbTerm: $("fbTerm"),
+    fbDef: $("fbDef"), fbExample: $("fbExample"), quitBtn: $("quitBtn"), nextBtn: $("nextBtn"),
+    summaryHeading: $("summaryHeading"), sumScore: $("sumScore"), sumMeta: $("sumMeta"),
+    sumStreak: $("sumStreak"), sumTime: $("sumTime"), sumMissed: $("sumMissed"),
+    retryMissedBtn: $("retryMissedBtn"), newQuizBtn: $("newQuizBtn"), copyBtn: $("copyBtn"),
+    copyStatus: $("copyStatus"), reviewList: $("reviewList")
+  };
+
+  var allSecs = sections();
+  var settings = { mode: "mc", style: "mix", length: "10", sections: allSecs.slice() };
+  var statusWarning = "";
+  var quiz = null;
+
+  function show(screen) {
+    el.start.hidden = screen !== "start";
+    el.quiz.hidden = screen !== "quiz";
+    el.summary.hidden = screen !== "summary";
+    window.scrollTo(0, 0);
+  }
+
+  // ---- start screen: multi-select section tabs
+  function buildSectionTabs() {
+    el.sectionTabs.innerHTML = "";
+    allSecs.forEach(function (s) {
+      var info = SECTION_INFO[s] || { title: "Section " + s, desc: "" };
+      var count = TERMS.filter(function (t) { return t.section === s; }).length;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sec-tab";
+      b.setAttribute("data-section", s);
+      b.setAttribute("aria-pressed", "true");
+
+      var chk = document.createElement("span");
+      chk.className = "sec-check";
+      chk.setAttribute("aria-hidden", "true");
+      chk.textContent = "\u2713";
+
+      var body = document.createElement("span");
+      body.className = "sec-body";
+      var title = document.createElement("span");
+      title.className = "sec-title";
+      title.textContent = info.title + " (" + count + ")";
+      var meta = document.createElement("span");
+      meta.className = "sec-meta";
+      meta.textContent = info.desc;
+      body.appendChild(title);
+      body.appendChild(meta);
+
+      b.appendChild(chk);
+      b.appendChild(body);
+      b.addEventListener("click", function () {
+        var idx = settings.sections.indexOf(s);
+        if (idx >= 0) {
+          if (settings.sections.length === 1) {
+            statusWarning = "At least one section must stay selected.";
+            renderSetup();
+            return;
+          }
+          settings.sections = settings.sections.filter(function (x) { return x !== s; });
+        } else {
+          settings.sections = allSecs.filter(function (x) {
+            return x === s || settings.sections.indexOf(x) >= 0;
+          });
+        }
+        statusWarning = "";
+        renderSetup();
+      });
+      el.sectionTabs.appendChild(b);
+    });
+  }
+
+  el.selectAllSecBtn.addEventListener("click", function () {
+    settings.sections = allSecs.slice();
+    statusWarning = "";
+    renderSetup();
+  });
+
+  function sectionSummaryText(secs) {
+    if (secs.length === allSecs.length) return "All Chapter 1 (" + secs.join(", ") + ")";
+    if (secs.length === 1) return "Section " + secs[0];
+    return "Sections " + secs.join(", ");
+  }
+
+  function renderSetup() {
+    var activePool = poolForSections(settings.sections);
+    var allSelected = settings.sections.length === allSecs.length;
+
+    Array.prototype.forEach.call(el.sectionTabs.querySelectorAll(".sec-tab"), function (b) {
+      var s = b.getAttribute("data-section");
+      var on = settings.sections.indexOf(s) >= 0;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    el.selectAllSecBtn.setAttribute("aria-pressed", allSelected ? "true" : "false");
+
+    el.poolStatus.innerHTML = "";
+    var strong = document.createElement("strong");
+    if (allSelected) {
+      strong.textContent = "All " + allSecs.length + " sections selected";
+    } else if (settings.sections.length === 1) {
+      strong.textContent = "Section " + settings.sections[0] + " selected";
+    } else {
+      strong.textContent = settings.sections.length + " sections selected (" + settings.sections.join(", ") + ")";
+    }
+    el.poolStatus.appendChild(strong);
+    el.poolStatus.appendChild(document.createTextNode(" (" + activePool.length + " terms available)"));
+    if (statusWarning) {
+      el.poolStatus.appendChild(document.createTextNode(" " + statusWarning));
+    }
+
+    el.lengthAllBtn.textContent = "All (" + activePool.length + ")";
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-mode") === settings.mode ? "true" : "false");
+    });
+    Array.prototype.forEach.call(el.lengthChips.querySelectorAll(".chip"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-length") === settings.length ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#styleChips .mode"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-style") === settings.style ? "true" : "false");
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
+    b.addEventListener("click", function () { settings.mode = b.getAttribute("data-mode"); renderSetup(); });
+  });
+  Array.prototype.forEach.call(el.lengthChips.querySelectorAll(".chip"), function (b) {
+    b.addEventListener("click", function () { settings.length = b.getAttribute("data-length"); renderSetup(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#styleChips .mode"), function (b) {
+    b.addEventListener("click", function () { settings.style = b.getAttribute("data-style"); renderSetup(); });
+  });
+
+  // ---- building a round
+  // Draw distractors strictly from active sectionPool (related in sectionPool first,
+  // then other terms in sectionPool). Fall back to TERMS outside sectionPool only if
+  // sectionPool has fewer than 4 distinct non-equivalent terms.
+  function mcChoices(term, sectionPool) {
+    var textOf = function (t) { return t.term; };
+    var eqKeys = equivalentsOf(term).map(key);
+    var eligible = function (list) {
+      return list.filter(function (t) {
+        return key(t) !== key(term) && textOf(t) !== textOf(term) && eqKeys.indexOf(key(t)) < 0;
+      });
+    };
+    var poolCandidates = eligible(sectionPool);
+    var relatedNames = RELATED[term.term] || [];
+    var relatedInPool = shuffled(poolCandidates.filter(function (t) { return relatedNames.indexOf(t.term) >= 0; }));
+    var otherInPool = shuffled(poolCandidates.filter(function (t) { return relatedNames.indexOf(t.term) < 0; }));
+    var fallback = shuffled(eligible(TERMS).filter(function (t) {
+      return !sectionPool.some(function (p) { return key(p) === key(t); });
+    }));
+
+    var picks = [], seen = {};
+    seen[textOf(term)] = true;
+    relatedInPool.concat(otherInPool, fallback).forEach(function (t) {
+      if (picks.length < 3 && !seen[textOf(t)]) { picks.push(t); seen[textOf(t)] = true; }
+    });
+    return shuffled([term].concat(picks));
+  }
+
+  function startQuiz(opts) {
+    var selectedSecs = (opts.sections && opts.sections.length) ? opts.sections.slice() : allSecs.slice();
+    var sectionPool = poolForSections(selectedSecs);
+    var terms = opts.terms ? shuffled(opts.terms) : shuffled(sectionPool);
+    if (!opts.terms && opts.length !== "all") {
+      var n = parseInt(opts.length, 10);
+      if (n > 0 && n < terms.length) terms = terms.slice(0, n);
+    }
+    var mcCount;
+    if (opts.mode === "mc") mcCount = terms.length;
+    else if (opts.mode === "sa") mcCount = 0;
+    else mcCount = Math.ceil(terms.length / 2);
+
+    var styleOpt = opts.style || "mix";
+    var styles;
+    if (styleOpt === "definition") {
+      styles = terms.map(function () { return "definition"; });
+    } else if (styleOpt === "scenario") {
+      styles = terms.map(function () { return "scenario"; });
+    } else {
+      var scenCount = Math.floor(terms.length / 2);
+      var defCount = terms.length - scenCount;
+      var rawStyles = [];
+      for (var s = 0; s < defCount; s++) rawStyles.push("definition");
+      for (var c = 0; c < scenCount; c++) rawStyles.push("scenario");
+      styles = shuffled(rawStyles);
+    }
+    styles = styles.map(function (st, idx) {
+      var t = terms[idx];
+      if (st === "scenario" && !t.scenario_prompt) return "definition";
+      if (st === "definition" && !t.definition_prompt) return "scenario";
+      return st;
+    });
+    var questions = terms.map(function (t, i) {
+      var type = i < mcCount ? "mc" : "sa";
+      var style = styles[i];
+      var prompt = style === "scenario" ? t.scenario_prompt : t.definition_prompt;
+      var q = { term: t, type: type, style: style, prompt: prompt || t.definition_prompt || t.scenario_prompt };
+      if (type === "mc") q.choices = mcChoices(t, sectionPool);
+      return q;
+    });
+    quiz = {
+      questions: questions, index: 0, score: 0, streak: 0, bestStreak: 0,
+      answered: false, results: [], startTime: Date.now(), endTime: null,
+      mode: opts.mode, sections: selectedSecs, style: opts.style, retry: !!opts.retry,
+      hintLevel: 0
+    };
+    show("quiz");
+    renderQuestion();
+  }
+
+  function modeLabel(mode) {
+    if (mode === "sa") return "Short Answer";
+    if (mode === "mc") return "Multiple Choice";
+    return "Mixed (multiple choice, then short answer)";
+  }
+  function styleLabel(style) {
+    return style === "scenario" ? "Scenarios only" : (style === "definition" ? "Definitions only" : "Mix of both");
+  }
+
+  // ---- question rendering
+  function renderQuestion() {
+    var q = quiz.questions[quiz.index];
+    quiz.answered = false;
+    quiz.hintLevel = 0;
+    el.qCounter.textContent = "Question " + (quiz.index + 1) + " of " + quiz.questions.length + (quiz.retry ? " (retry missed)" : "");
+    el.scoreText.textContent = String(quiz.score);
+    el.streakText.textContent = String(quiz.streak);
+    var pct = Math.round((quiz.index / quiz.questions.length) * 100);
+    el.progressFill.style.width = pct + "%";
+    el.progressBar.setAttribute("aria-valuenow", String(pct));
+    el.qSection.textContent = "Section " + q.term.section;
+    el.feedback.hidden = true;
+    el.feedback.className = "feedback";
+    el.nextBtn.hidden = true;
+    el.hintBox.textContent = "";
+    el.promptLabel.textContent = q.style === "scenario" ? "Scenario" : "Definition";
+    el.promptLabel.className = "badge" + (q.style === "scenario" ? " scenario" : "");
+    el.promptText.className = "prompt-def";
+    el.promptText.textContent = q.prompt;
+
+    if (q.type === "mc") {
+      el.saArea.hidden = true;
+      el.mcArea.hidden = false;
+      el.mcArea.innerHTML = "";
+      q.choices.forEach(function (c, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "choice";
+        var num = document.createElement("span"); num.className = "num"; num.textContent = String(i + 1); num.setAttribute("aria-hidden", "true");
+        var txt = document.createElement("span"); txt.textContent = c.term;
+        b.appendChild(num); b.appendChild(txt);
+        b.addEventListener("click", function () { answerMC(i); });
+        el.mcArea.appendChild(b);
+      });
+      var firstChoice = el.mcArea.querySelector("button");
+      if (firstChoice) firstChoice.focus();
+    } else {
+      el.mcArea.hidden = true;
+      el.saArea.hidden = false;
+      el.answerInput.value = "";
+      el.answerInput.disabled = false;
+      el.submitBtn.disabled = false;
+      el.hintBtn.disabled = false;
+      el.showBtn.disabled = false;
+      el.answerInput.focus();
+    }
+  }
+
+  function record(q, correct, studentAnswer, detail) {
+    quiz.answered = true;
+    if (correct) {
+      quiz.score++;
+      quiz.streak++;
+      if (quiz.streak > quiz.bestStreak) quiz.bestStreak = quiz.streak;
+    } else {
+      quiz.streak = 0;
+    }
+    quiz.results.push({ q: q, correct: correct, studentAnswer: studentAnswer, detail: detail });
+    el.scoreText.textContent = String(quiz.score);
+    el.streakText.textContent = String(quiz.streak);
+    var pct = Math.round(((quiz.index + 1) / quiz.questions.length) * 100);
+    el.progressFill.style.width = pct + "%";
+    el.progressBar.setAttribute("aria-valuenow", String(pct));
+
+    el.feedback.className = "feedback " + (correct ? "ok" : "bad");
+    el.fbStatus.textContent = correct ? "\u2713 Correct" : (detail === "shown" ? "Answer shown" : "\u2717 Not quite");
+    if (detail && detail !== "shown") { el.fbNote.textContent = detail; el.fbNote.hidden = false; }
+    else { el.fbNote.hidden = true; }
+    el.fbTerm.textContent = q.term.term + " (Section " + q.term.section + ")";
+    el.fbDef.innerHTML = "";
+    var dlab = document.createElement("span"); dlab.className = "fblabel"; dlab.textContent = "Definition: ";
+    el.fbDef.appendChild(dlab);
+    el.fbDef.appendChild(document.createTextNode(q.term.definition));
+    if (q.term.example) {
+      el.fbExample.innerHTML = "";
+      var lab = document.createElement("span"); lab.className = "ex-label"; lab.textContent = "Example: ";
+      el.fbExample.appendChild(lab);
+      el.fbExample.appendChild(document.createTextNode(q.term.example));
+      el.fbExample.hidden = false;
+    } else {
+      el.fbExample.hidden = true;
+    }
+    el.feedback.hidden = false;
+
+    el.nextBtn.textContent = quiz.index + 1 < quiz.questions.length ? "Next" : "See results";
+    el.nextBtn.hidden = false;
+    el.nextBtn.focus();
+  }
+
+  function answerMC(choiceIndex) {
+    if (quiz.answered) return;
+    var q = quiz.questions[quiz.index];
+    var picked = q.choices[choiceIndex];
+    var correct = key(picked) === key(q.term);
+    var btns = el.mcArea.querySelectorAll("button");
+    Array.prototype.forEach.call(btns, function (b, i) {
+      b.disabled = true;
+      var isRight = key(q.choices[i]) === key(q.term);
+      if (isRight) b.classList.add("right");
+      else if (i === choiceIndex) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    record(q, correct, picked.term, "");
+  }
+
+  function answerSA(giveUp) {
+    if (quiz.answered) return;
+    var q = quiz.questions[quiz.index];
+    var typed = el.answerInput.value.trim();
+    var correct = false, detail = "";
+    if (giveUp) {
+      detail = "shown";
+    } else {
+      if (!typed) { el.answerInput.focus(); return; }
+      var g = gradeAnswer(typed, q.term);
+      correct = g.correct;
+      detail = g.note;
+    }
+    el.answerInput.disabled = true;
+    el.submitBtn.disabled = true;
+    el.hintBtn.disabled = true;
+    el.showBtn.disabled = true;
+    record(q, correct, typed ? "\u201c" + typed + "\u201d" : "", detail);
+  }
+
+  function hintPattern(term) {
+    return term.split(" ").map(function (w, wi) {
+      return w.split("").map(function (ch, ci) {
+        if (wi === 0 && ci === 0) return ch.toUpperCase();
+        return /[a-z0-9]/i.test(ch) ? "_" : ch;
+      }).join(" ");
+    }).join("   ");
+  }
+  function showHint() {
+    if (quiz.answered) return;
+    var q = quiz.questions[quiz.index];
+    if (q.type !== "sa") return;
+    quiz.hintLevel = Math.min(2, quiz.hintLevel + 1);
+    el.hintBox.innerHTML = "";
+    var h1 = document.createElement("div");
+    var l1 = document.createElement("strong"); l1.textContent = "Hint 1: ";
+    h1.appendChild(l1);
+    h1.appendChild(document.createTextNode(q.term.safe_hint || "Think about what the question is describing."));
+    el.hintBox.appendChild(h1);
+    if (quiz.hintLevel >= 2) {
+      var words = q.term.term.split(/\s+/).length;
+      var letters = q.term.term.replace(/[^a-z0-9]/gi, "").length;
+      var h2 = document.createElement("div");
+      h2.style.marginTop = "6px";
+      h2.appendChild(document.createTextNode("Hint 2: starts with "));
+      var fl = document.createElement("strong"); fl.textContent = q.term.term.charAt(0).toUpperCase();
+      h2.appendChild(fl);
+      h2.appendChild(document.createTextNode(" \u00b7 " + words + (words === 1 ? " word" : " words") + ", " + letters + " letters"));
+      var pat = document.createElement("div");
+      pat.className = "mono";
+      pat.textContent = hintPattern(q.term.term);
+      h2.appendChild(pat);
+      el.hintBox.appendChild(h2);
+      el.hintBtn.disabled = true;
+    }
+    el.answerInput.focus();
+  }
+
+  function next() {
+    if (!quiz || !quiz.answered) return;
+    if (quiz.index + 1 < quiz.questions.length) {
+      quiz.index++;
+      renderQuestion();
+    } else {
+      finish(false);
+    }
+  }
+
+  function finish(endedEarly) {
+    quiz.endTime = Date.now();
+    var total = quiz.results.length;
+    var pct = total ? Math.round((quiz.score / total) * 100) : 0;
+    var missed = quiz.results.filter(function (r) { return !r.correct; });
+    el.summaryHeading.textContent = endedEarly ? "Quiz ended" : "Quiz complete";
+    el.sumScore.textContent = quiz.score + "/" + total + " (" + pct + "%)";
+    var meta = modeLabel(quiz.mode) + " \u00b7 " + styleLabel(quiz.style) + " \u00b7 " + sectionSummaryText(quiz.sections);
+    if (quiz.retry) meta += " \u00b7 retry of missed terms";
+    if (endedEarly) meta += " \u00b7 " + total + " of " + quiz.questions.length + " answered";
+    el.sumMeta.textContent = meta;
+    el.sumStreak.textContent = String(quiz.bestStreak);
+    el.sumTime.textContent = fmtTime(quiz.endTime - quiz.startTime);
+    el.sumMissed.textContent = String(missed.length);
+    el.retryMissedBtn.hidden = missed.length === 0;
+    el.retryMissedBtn.textContent = "Retry missed (" + missed.length + ")";
+    el.copyStatus.textContent = "";
+
+    el.reviewList.innerHTML = "";
+    quiz.results.forEach(function (r, i) {
+      var li = document.createElement("li");
+      li.className = r.correct ? "ok" : "bad";
+      var tag = document.createElement("div");
+      tag.className = "rtag";
+      tag.textContent = (i + 1) + ". " + (r.correct ? "\u2713 Correct" : (r.detail === "shown" ? "Answer shown" : "\u2717 Missed")) +
+        " \u00b7 Section " + r.q.term.section +
+        " \u00b7 " + (r.q.type === "mc" ? "Multiple choice" : "Short answer") +
+        " \u00b7 " + (r.q.style === "scenario" ? "Scenario" : "Definition");
+      var prompt = document.createElement("div");
+      prompt.className = "rprompt";
+      prompt.textContent = (r.q.style === "scenario" ? "Scenario: " : "Definition: ") + r.q.prompt;
+      var yours = document.createElement("div");
+      yours.textContent = "Your answer: " + (r.studentAnswer || "(none)");
+      var corr = document.createElement("div");
+      var lab = document.createElement("span"); lab.className = "fblabel"; lab.textContent = "Correct term: ";
+      corr.appendChild(lab); corr.appendChild(document.createTextNode(r.q.term.term));
+      var def = document.createElement("div");
+      var dlab = document.createElement("span"); dlab.className = "fblabel"; dlab.textContent = "Definition: ";
+      def.appendChild(dlab); def.appendChild(document.createTextNode(r.q.term.definition));
+      li.appendChild(tag); li.appendChild(prompt); li.appendChild(yours); li.appendChild(corr); li.appendChild(def);
+      if (r.q.term.example) {
+        var ex = document.createElement("div"); ex.className = "example";
+        var el2 = document.createElement("span"); el2.className = "ex-label"; el2.textContent = "Example: ";
+        ex.appendChild(el2); ex.appendChild(document.createTextNode(r.q.term.example));
+        li.appendChild(ex);
+      }
+      el.reviewList.appendChild(li);
+    });
+    quiz.endedEarly = endedEarly;
+    show("summary");
+    el.summaryHeading.setAttribute("tabindex", "-1");
+    el.summaryHeading.focus();
+  }
+
+  function resultsText() {
+    var total = quiz.results.length;
+    var pct = total ? Math.round((quiz.score / total) * 100) : 0;
+    var missed = quiz.results.filter(function (r) { return !r.correct; }).map(function (r) { return r.q.term.term + " (" + r.q.term.section + ")"; });
+    var lines = [
+      "STAT 243 Chapter 1 Vocabulary Quiz",
+      "Sections: " + sectionSummaryText(quiz.sections) + " | Format: " + modeLabel(quiz.mode) + " | Style: " + styleLabel(quiz.style),
+      "Score: " + quiz.score + "/" + total + " (" + pct + "%) | Best streak: " + quiz.bestStreak + " | Time: " + fmtTime(quiz.endTime - quiz.startTime)
+    ];
+    if (missed.length) lines.push("Missed: " + missed.join(", "));
+    else lines.push("Missed: none");
+    return lines.join("\n");
+  }
+
+  function copyResults() {
+    var text = resultsText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        el.copyStatus.textContent = "Results copied to clipboard.";
+      }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); el.copyStatus.textContent = "Results copied to clipboard."; }
+    catch (e) { el.copyStatus.textContent = "Could not copy automatically. Select the summary above to copy."; }
+    document.body.removeChild(ta);
+  }
+
+  // ---- events & keyboard
+  el.startBtn.addEventListener("click", function () {
+    startQuiz({ mode: settings.mode, style: settings.style, length: settings.length, sections: settings.sections });
+  });
+  el.submitBtn.addEventListener("click", function () { answerSA(false); });
+  el.hintBtn.addEventListener("click", showHint);
+  el.showBtn.addEventListener("click", function () { answerSA(true); });
+  el.nextBtn.addEventListener("click", next);
+  el.quitBtn.addEventListener("click", function () {
+    if (!quiz) return;
+    if (quiz.results.length === 0) { show("start"); return; }
+    finish(true);
+  });
+  el.retryMissedBtn.addEventListener("click", function () {
+    var missedTerms = quiz.results.filter(function (r) { return !r.correct; }).map(function (r) { return r.q.term; });
+    if (!missedTerms.length) return;
+    startQuiz({ mode: quiz.mode, style: quiz.style, length: "all", sections: quiz.sections, terms: missedTerms, retry: true });
+  });
+  el.newQuizBtn.addEventListener("click", function () { show("start"); renderSetup(); });
+  el.copyBtn.addEventListener("click", copyResults);
+
+  el.answerInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); answerSA(false); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (el.quiz.hidden || !quiz) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var q = quiz.questions[quiz.index];
+    if (!quiz.answered) {
+      if (q.type === "mc" && /^[1-4]$/.test(e.key)) {
+        var idx = parseInt(e.key, 10) - 1;
+        if (idx < q.choices.length) { e.preventDefault(); answerMC(idx); }
+      }
+      return;
+    }
+    if (e.key === "Enter") {
+      var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+      if (tag === "button" && e.target === el.quitBtn) return;
+      e.preventDefault();
+      next();
+    }
+  });
+
+  // ---- keyboard support for setup radiogroups (WCAG / ARIA radio pattern)
+  function radioButtons(group) {
+    return Array.prototype.slice.call(group.querySelectorAll('[role="radio"]'));
+  }
+  function syncRadioTabindex(group) {
+    var buttons = radioButtons(group);
+    var checked = null;
+    buttons.forEach(function (b) { if (!checked && b.getAttribute("aria-checked") === "true") checked = b; });
+    if (!checked) checked = buttons[0];
+    buttons.forEach(function (b) { b.tabIndex = b === checked ? 0 : -1; });
+  }
+  function setupRadiogroups() {
+    Array.prototype.forEach.call(document.querySelectorAll('#startScreen [role="radiogroup"]'), function (group) {
+      if (!group.getAttribute("data-keys")) {
+        group.setAttribute("data-keys", "1");
+        group.addEventListener("keydown", function (e) {
+          var k = e.key;
+          if (k !== "ArrowLeft" && k !== "ArrowRight" && k !== "ArrowUp" && k !== "ArrowDown") return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          var buttons = radioButtons(group);
+          var i = buttons.indexOf(document.activeElement);
+          if (i < 0 || !buttons.length) return;
+          e.preventDefault();
+          var dir = (k === "ArrowRight" || k === "ArrowDown") ? 1 : -1;
+          var target = buttons[(i + dir + buttons.length) % buttons.length];
+          target.focus();
+          target.click();
+        });
+      }
+      syncRadioTabindex(group);
+    });
+  }
+  var renderSetupCore = renderSetup;
+  renderSetup = function () { renderSetupCore(); setupRadiogroups(); };
+
+  buildSectionTabs();
+  renderSetup();
+  show("start");
+})();
+</script>
+</body>
+</html>
